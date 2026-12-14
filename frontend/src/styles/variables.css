@@ -1,0 +1,43 @@
+:root {
+    /* Основные цвета */
+    --color-background: #0b0b14;
+    --color-surface: #19142b;
+  
+    /* Акцентные цвета */
+    --color-primary: #ff79b0;
+    --color-secondary: #9b6dff;
+    --color-gold: #ffb86c;
+  
+    /* Цвета текста */
+    --color-text: #eaf6ff;
+    --color-text-muted: #a7a5bc;
+  
+    /* Системные цвета */
+    --color-success: #61d6a3;
+    --color-error: #ff626f;
+  
+    /* Градиенты */
+    --gradient-primary: linear-gradient(
+      135deg,
+      #ff79b0,
+      #9b6dff
+    );
+  
+    --gradient-background: linear-gradient(
+      180deg,
+      #0b0b14,
+      #19142b
+    );
+  
+    /* Скругления */
+    --radius-small: 8px;
+    --radius-medium: 16px;
+    --radius-large: 24px;
+  
+    /* Анимации */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.4s ease;
+  
+    /* Свечение */
+    --shadow-neon: 0 0 30px rgba(255, 121, 176, 0.3);
+  }
