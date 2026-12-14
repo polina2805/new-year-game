@@ -2,32 +2,66 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 
+import { useGameStore } from '../../store/gameStore'
+import { GAME_CONFIG } from '../../config/game.config'
+
 import Snowfall from '../../components/game/Snowfall'
 import './Loading.css'
 
 export default function Loading() {
   const navigate = useNavigate()
 
+  // Состояние загрузки игрового мира
   const [progress, setProgress] = useState(0)
+
+  // Получение глобальных настроек игры
+  const snowfallEnabled = useGameStore(
+    (state) => state.settings.snowfall
+  )
 
   // Имитация игровой загрузки
   useEffect(() => {
+    const duration = GAME_CONFIG.settings.loadingDuration
+    const intervalTime = 60
+    const startedAt = performance.now()
+
     const interval = window.setInterval(() => {
-      setProgress((previous) =>
-        Math.min(previous + 2, 100)
+      const elapsed = performance.now() - startedAt
+
+      const nextProgress = Math.min(
+        Math.floor((elapsed / duration) * 100),
+        100
       )
-    }, 60)
+
+      setProgress(nextProgress)
+
+      // Останавливаем таймер после завершения загрузки
+      if (nextProgress === 100) {
+        window.clearInterval(interval)
+      }
+    }, intervalTime)
 
     return () => window.clearInterval(interval)
   }, [])
 
+  // Проверка завершения загрузки
   const isLoaded = progress === 100
+
+  // Переход к экрану авторизации
+  const handleStart = () => {
+    navigate('/login')
+  }
 
   return (
     <main className="loading-screen">
       <div className="loading-overlay" />
 
-      <Snowfall count={50} />
+      {/* Новогодняя анимация снега */}
+      {snowfallEnabled && (
+        <Snowfall
+          count={GAME_CONFIG.settings.snowflakeCount}
+        />
+      )}
 
       <div className="loading-content">
         <span className="loading-chapter">
@@ -47,6 +81,7 @@ export default function Loading() {
           Сегодня начинается твоя, Женя.
         </p>
 
+        {/* Индикатор загрузки игрового мира */}
         {!isLoaded ? (
           <div className="loading-status">
             <div className="loading-progress-info">
@@ -54,7 +89,14 @@ export default function Loading() {
               <span>{progress}%</span>
             </div>
 
-            <div className="loading-progress">
+            <div
+              className="loading-progress"
+              role="progressbar"
+              aria-label="Загрузка игрового мира"
+              aria-valuenow={progress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
               <div
                 className="loading-progress-fill"
                 style={{ width: `${progress}%` }}
@@ -63,8 +105,9 @@ export default function Loading() {
           </div>
         ) : (
           <button
+            type="button"
             className="loading-start-button"
-            onClick={() => navigate('/login')}
+            onClick={handleStart}
           >
             Начать приключение
             <ArrowRight size={20} />
