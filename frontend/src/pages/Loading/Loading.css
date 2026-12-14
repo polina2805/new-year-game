@@ -1,185 +1,327 @@
 .loading-screen {
     position: relative;
+    isolation: isolate;
   
     min-height: 100dvh;
     width: 100%;
   
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
   
     overflow: hidden;
   
-    background:
-      radial-gradient(
-        ellipse at 20% 80%,
-        #65265e,
-        transparent 55%
-      ),
-      radial-gradient(
-        ellipse at 90% 20%,
-        #30205d,
-        transparent 55%
-      ),
-      #0b0b14;
+    /* Новогодний фон игрового мира */
+    background-color: #0b0b14;
+    background-image: url('../../assets/backgrounds/loading.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
   }
   
+  /* Мягкое затемнение фонового изображения */
   .loading-overlay {
     position: absolute;
     inset: 0;
+    z-index: 1;
   
     background: linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0.1),
-      rgba(0, 0, 0, 0.5)
+      rgba(5, 5, 15, 0.45) 0%,
+      rgba(5, 5, 15, 0.15) 35%,
+      rgba(5, 5, 15, 0.05) 60%,
+      rgba(5, 5, 15, 0.65) 100%
     );
   
     pointer-events: none;
   }
   
+  /* Основное содержимое */
   .loading-content {
     position: relative;
     z-index: 3;
   
-    width: min(100%, 500px);
+    width: 100%;
+    max-width: 600px;
+    min-height: 100dvh;
   
     display: flex;
     flex-direction: column;
     align-items: center;
   
-    padding: 48px 24px;
+    padding: 45px 24px 85px;
     text-align: center;
   
     animation: fadeInUp 1.2s ease both;
   }
   
+  /* Номер главы */
   .loading-chapter {
-    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   
-    color: var(--color-gold);
+    padding: 10px 24px;
+    margin-bottom: 22px;
+  
+    background: rgba(11, 11, 20, 0.8);
+    border: 1px solid rgba(255, 184, 108, 0.65);
+    border-radius: 30px;
+  
+    color: #ffd28c;
     font-size: 13px;
-    letter-spacing: 8px;
+    font-weight: 700;
+    letter-spacing: 5px;
     text-transform: uppercase;
+  
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 20px rgba(255, 184, 108, 0.15);
   }
   
+  /* Главный заголовок */
   .loading-title {
-    color: var(--color-text);
+    color: #ffffff;
   
-    font-size: clamp(64px, 14vw, 110px);
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: clamp(56px, 12vw, 100px);
     font-weight: 900;
-    line-height: 0.9;
-    letter-spacing: -3px;
+    line-height: 0.88;
+    letter-spacing: -2px;
   
-    animation: glow 5s infinite;
+    -webkit-text-stroke: 2px #090912;
+  
+    text-shadow:
+      4px 5px 0 #090912,
+      0 0 25px rgba(255, 121, 176, 0.25);
   }
   
+  /* Год */
   .loading-title span {
     display: block;
   
-    margin-top: 16px;
+    margin-top: 12px;
   
-    color: var(--color-primary);
-    font-size: 0.75em;
-    letter-spacing: 12px;
+    color: #ff398d;
+    font-size: 0.9em;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 5px;
+  
+    -webkit-text-stroke: 2px #090912;
+    text-shadow: 4px 5px 0 #090912;
   }
   
+  /* Персональное описание */
   .loading-description {
-    margin-top: 32px;
+    margin-top: auto;
+    padding: 12px 18px;
   
-    color: var(--color-text-muted);
+    color: #ffffff;
+    background: rgba(11, 11, 20, 0.65);
+    border-radius: 12px;
   
     font-size: 16px;
+    font-weight: 500;
     line-height: 1.8;
+  
+    text-shadow: 0 2px 6px #000000;
+    backdrop-filter: blur(6px);
   }
   
+  /* Блок загрузки */
   .loading-status {
     width: 100%;
-    max-width: 320px;
+    max-width: 380px;
   
-    margin-top: 45px;
+    margin-top: 24px;
+    padding: 18px;
+  
+    background: rgba(11, 11, 20, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+  
+    backdrop-filter: blur(10px);
   }
   
+  /* Информация о загрузке */
   .loading-progress-info {
     display: flex;
     justify-content: space-between;
   
     margin-bottom: 12px;
   
-    color: var(--color-text-muted);
+    color: #ffffff;
     font-size: 12px;
+    font-weight: 600;
   }
   
+  /* Полоса загрузки */
   .loading-progress {
-    height: 4px;
+    height: 7px;
     overflow: hidden;
   
-    background: rgba(255, 255, 255, 0.12);
-  
+    background: rgba(255, 255, 255, 0.2);
     border-radius: 10px;
   }
   
+  /* Заполнение полосы загрузки */
   .loading-progress-fill {
     height: 100%;
   
-    background: var(--gradient-primary);
+    background: linear-gradient(
+      90deg,
+      #ff398d,
+      #b86dff
+    );
   
     border-radius: 10px;
+    box-shadow: 0 0 15px #ff398d;
   
     transition: width 0.1s linear;
   }
   
+  /* Игровые подсказки */
+  .loading-tip {
+    margin-top: 16px;
+    min-height: 36px;
+  
+    color: #e6d9eb;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+    font-style: italic;
+  
+    animation: fadeIn 0.5s ease both;
+  }
+  
+  /* Кнопка начала приключения */
   .loading-start-button {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 16px;
   
-    margin-top: 45px;
-    padding: 18px 30px;
+    width: 100%;
+    max-width: 380px;
+    min-height: 58px;
+  
+    margin-top: 24px;
+    padding: 18px 24px;
   
     color: #ffffff;
-    background: var(--gradient-primary);
   
-    border: none;
-    border-radius: var(--radius-small);
+    background: linear-gradient(
+      135deg,
+      #ff398d,
+      #9b6dff
+    );
+  
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
   
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
   
-    box-shadow: var(--shadow-neon);
+    box-shadow:
+      0 0 30px rgba(255, 57, 141, 0.35),
+      0 6px 20px rgba(0, 0, 0, 0.3);
   
-    transition: transform var(--transition-fast);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   
     animation: fadeInUp 0.6s ease both;
   }
   
   .loading-start-button:hover {
     transform: translateY(-3px);
+  
+    box-shadow:
+      0 0 40px rgba(255, 57, 141, 0.6),
+      0 6px 20px rgba(0, 0, 0, 0.3);
   }
   
   .loading-start-button:focus-visible {
-    outline: 2px solid white;
+    outline: 2px solid #ffffff;
     outline-offset: 5px;
   }
   
+  /* Авторская подпись */
   .loading-footer {
     position: absolute;
-    bottom: 24px;
-    left: 0;
-    right: 0;
+    z-index: 3;
   
-    text-align: center;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    left: 16px;
+    right: 16px;
   
-    color: var(--color-text-muted);
+    color: #ffffff;
+  
     font-size: 10px;
-    letter-spacing: 3px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1.6;
+    text-align: center;
     text-transform: uppercase;
+  
+    text-shadow: 0 2px 8px #000000;
   }
   
+  /* Адаптация для телефона */
+  @media (max-width: 480px) {
+    .loading-screen {
+      background-position: center bottom;
+    }
+  
+    .loading-content {
+      padding: 30px 20px 85px;
+    }
+  
+    .loading-title {
+      font-size: clamp(56px, 18vw, 85px);
+    }
+  
+    .loading-chapter {
+      font-size: 11px;
+      margin-bottom: 20px;
+    }
+  
+    .loading-description {
+      font-size: 14px;
+    }
+  
+    .loading-footer {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+    }
+  }
+  
+  /* Адаптация для компьютера */
+  @media (min-width: 768px) {
+    .loading-content {
+      padding-top: 30px;
+    }
+  
+    .loading-screen {
+      background-size: contain;
+      background-position: center;
+    }
+  
+    .loading-title {
+      font-size: clamp(60px, 9vh, 100px);
+    }
+  }
+  
+  /* Отключение анимаций при необходимости */
   @media (prefers-reduced-motion: reduce) {
     .loading-content,
     .loading-title,
+    .loading-tip,
     .loading-start-button {
       animation: none;
+    }
+  
+    .loading-progress-fill {
+      transition: none;
     }
   }

@@ -47,6 +47,16 @@ export default function Loading() {
   // Проверка завершения загрузки
   const isLoaded = progress === 100
 
+  // Выбор игровой подсказки в зависимости от загрузки
+  const tipIndex = Math.min(
+    Math.floor(
+      (progress / 100) * GAME_CONFIG.loadingTips.length
+    ),
+    GAME_CONFIG.loadingTips.length - 1
+  )
+
+  const currentTip = GAME_CONFIG.loadingTips[tipIndex]
+
   // Переход к экрану авторизации
   const handleStart = () => {
     navigate('/login')
@@ -54,6 +64,7 @@ export default function Loading() {
 
   return (
     <main className="loading-screen">
+      {/* Затемнение фонового изображения */}
       <div className="loading-overlay" />
 
       {/* Новогодняя анимация снега */}
@@ -63,6 +74,7 @@ export default function Loading() {
         />
       )}
 
+      {/* Основное содержимое заставки */}
       <div className="loading-content">
         <span className="loading-chapter">
           Глава I
@@ -78,7 +90,7 @@ export default function Loading() {
         <p className="loading-description">
           У каждой истории есть начало.
           <br />
-          Сегодня начинается твоя, Женя.
+          Женя! Сегодня начинается твоя...
         </p>
 
         {/* Индикатор загрузки игрового мира */}
@@ -102,8 +114,14 @@ export default function Loading() {
                 style={{ width: `${progress}%` }}
               />
             </div>
+
+            {/* Меняющиеся игровые подсказки */}
+            <p className="loading-tip" key={tipIndex}>
+              {currentTip}
+            </p>
           </div>
         ) : (
+          /* Кнопка начала приключения */
           <button
             type="button"
             className="loading-start-button"
@@ -115,6 +133,7 @@ export default function Loading() {
         )}
       </div>
 
+      {/* Авторская подпись */}
       <footer className="loading-footer">
         Специальное новогоднее издание от Полинки
       </footer>
